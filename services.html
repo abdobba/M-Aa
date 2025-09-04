@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet"/>
+</head>
+<style>
+  .cursor-circle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      background: #f9a134;
+      border-radius: 50%;
+      pointer-events: none; /* علشان ما يعطلش الكلك */
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease-out;
+      z-index: 9999;
+      display: flex;               
+    align-items: center;         /* توسيط عمودي */
+    justify-content: center;     /* توسيط أفقي */
+    font-size: 12px;             /* حجم الخط */
+    color: black;                /* لون النص */
+    font-weight: bold;   
+    }
+    .hover-target {
+      cursor: none; 
+    }
+   .menu-hidden {
+            left: -100%;
+        }
+        .menu-show {
+            left: 0;
+        }
+        .bar-animation {
+            transition: all 0.3s ease;
+        }
+        #checkbox:checked + .toggle .bar--top {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        #checkbox:checked + .toggle .bar--middle {
+            opacity: 0;
+        }
+        #checkbox:checked + .toggle .bar--bottom {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+     
+        /* Menu Overlay */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(45deg, #1e3c72 0%, #2a5298 100%);
+            z-index: 1000;
+            transition: left 0.5s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .main-content li {
+    position:relative;
+}
+
+.main-content li::before {
+    content:'';
+    position:absolute;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:0;
+    height:4px;
+    background-color:#f9a134;
+    border-radius:5px;
+    transition:0.5s;
+}
+
+.main-content li:hover::before {
+
+    width:100%;
+  
+}
+
+        #checkbox:checked ~ .menu-overlay {
+            left: 0;
+        }
+
+        /* Menu Content */
+        .menu-content {
+            text-align: center;
+            color: white;
+        }
+
+        .menu-nav {
+            list-style: none;
+            padding: 0;
+        }
+
+        .menu-nav li {
+            margin: 30px 0;
+            transform: translateX(-50px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        #checkbox:checked ~ .menu-overlay .menu-nav li {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        #checkbox:checked ~ .menu-overlay .menu-nav li:nth-child(1) { transition-delay: 0.1s; }
+        #checkbox:checked ~ .menu-overlay .menu-nav li:nth-child(2) { transition-delay: 0.2s; }
+        #checkbox:checked ~ .menu-overlay .menu-nav li:nth-child(3) { transition-delay: 0.3s; }
+
+        .menu-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 2.5em;
+            font-weight: 300;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu-nav a:hover {
+            color: #ffd700;
+            transform: scale(1.1);
+        }
+
+        .menu-nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -10px;
+            left: 50%;
+            background: #ffd700;
+            transition: all 0.3s ease;
+        }
+
+        .menu-nav a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* Content Area */
+        .main-content {
+            padding: 100px 20px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .main-content h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .main-content p {
+            font-size: 1.2em;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-nav a {
+                font-size: 2em;
+            }
+            
+            .main-content h1 {
+                font-size: 2em;
+            }
+        }
+
+
+
+
+
+
+/* todo header */
+/* From Uiverse.io by vk-uiux */ 
+#checkbox {
+  display: none;
+}
+
+.toggle {
+  position: relative;
+  width: 40px;
+  cursor: pointer;
+  margin: auto;
+  display: block;
+  height: calc(4px * 3 + 11px * 2);
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: calc(4px / 2);
+  background: #f9a134;
+  color: inherit;
+  opacity: 1;
+  transition: none 0.35s cubic-bezier(.5,-0.35,.35,1.5) 0s;
+}
+
+/***** Spin Animation *****/
+
+.bar--top {
+  bottom: calc(50% + 11px + 4px/ 2);
+  transition-property: bottom,transform;
+  transition-delay: calc(0s + 0.35s),0s;
+}
+
+.bar--middle {
+  top: calc(50% - 4px/ 2);
+  transition-property: opacity;
+  transition-delay: calc(0s + 0.35s);
+}
+
+.bar--bottom {
+  top: calc(50% + 11px + 4px/ 2);
+  transition-property: top,transform;
+  transition-delay: calc(0s + 0.35s),0s;
+}
+
+#checkbox:checked + .toggle .bar--top {
+  bottom: calc(50% - 4px/ 2);
+  transform: rotate(135deg);
+  transition-delay: 0s,calc(0s + 0.35s);
+}
+
+#checkbox:checked + .toggle .bar--middle {
+  opacity: 0;
+  transition-duration: 0s;
+  transition-delay: calc(0s + 0.35s);
+}
+
+#checkbox:checked + .toggle .bar--bottom {
+  top: calc(50% - 4px/ 2);
+  transform: rotate(225deg);
+  transition-delay: 0s,calc(0s + 0.35s);
+}
+
+
+
+
+
+.neon-text {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 5px #f9a134, 0 0 10px #f9a134, 0 0 20px #f9a134, 0 0 40px #f9a134, 0 0 80px #f9a134;
+    animation: colorGlow 3s infinite;
+}
+
+@keyframes colorGlow {
+    0% {
+        color: #fff;
+        text-shadow: 0 0 5px #f9a134, 0 0 10px #f9a134, 0 0 20px #f9a134, 0 0 40px #f9a134, 0 0 80px #f9a134;
+    }
+    14.28% {
+        color: #fff;
+        text-shadow: 0 0 10px #ffb347, 0 0 20px #ffb347, 0 0 40px #ffb347, 0 0 80px #ffb347, 0 0 160px #ffb347;
+    }
+    28.56% {
+        color: #fff;
+        text-shadow: 0 0 10px #ffc55a, 0 0 20px #ffc55a, 0 0 40px #ffc55a, 0 0 80px #ffc55a, 0 0 160px #ffc55a;
+    }
+    42.84% {
+        color: #fff;
+        text-shadow: 0 0 10px #ffd76d, 0 0 20px #ffd76d, 0 0 40px #ffd76d, 0 0 80px #ffd76d, 0 0 160px #ffd76d;
+    }
+    57.12% {
+        color: #fff;
+        text-shadow: 0 0 10px #ffe980, 0 0 20px #ffe980, 0 0 40px #ffe980, 0 0 80px #ffe980, 0 0 160px #ffe980;
+    }
+    71.4% {
+        color: #fff;
+        text-shadow: 0 0 10px #ffdb93, 0 0 20px #ffdb93, 0 0 40px #ffdb93, 0 0 80px #ffdb93, 0 0 160px #ffdb93;
+    }
+    85.68% {
+        color: #fff;
+        text-shadow: 0 0 10px #ff8f21, 0 0 20px #ff8f21, 0 0 40px #ff8f21, 0 0 80px #ff8f21, 0 0 160px #ff8f21;
+    }
+    100% {
+        color: #fff;
+        text-shadow: 0 0 5px #f9a134, 0 0 10px #f9a134, 0 0 20px #f9a134, 0 0 40px #f9a134, 0 0 80px #f9a134;
+    }
+}
+
+.footer .container .footer-input:focus  {
+    outline: none !important;
+    box-shadow: none !important;
+  
+}
+ 
+.footer .main-menu li {
+    transition: 0.4s;
+    position: relative;
+    transition: 0.4s;
+    cursor: pointer;
+   
+}
+
+.footer .main-menu li:hover {
+    transform: translateX(15px);
+}
+
+.footer .main-menu li:hover a {
+    color: #ff9800;
+}
+
+.footer .main-menu li:hover a:active {
+    color: #ff9800;
+}
+
+
+.footer .author-links ul li {
+    transition: 0.4s;
+    position: relative;
+    transition: 0.4s;
+    cursor: pointer;
+   
+}
+
+.footer .author-links ul li a {
+    transition: 0.4s;
+    position: relative;
+    transition: 0.3s;
+    cursor: pointer;
+   
+}
+
+.footer .author-links ul li:hover {
+    color: #ffff;
+    transform: translateX(5px);
+}
+   
+.footer .author-links ul li:hover a {
+    color: #ffff;
+    
+}
+    
+
+@media(max-width:990px){
+    footer .container{
+    padding:15px;
+}
+
+footer .footer-iteam,
+.footer-input,
+footer .Contact ,
+footer .places 
+{
+    flex-direction:column !important;
+    gap:30px !important;
+    text-align:center !important;
+    justify-content:center !important;
+    align-items:center !important;
+}
+
+}
+
+</style>
+<body class="bg-black text-white">
+  <div class="cursor-circle"></div>
+  
+  <header class="fixed top-0 left-0 w-full h-[70px] flex justify-between items-center py-[1.5rem] px-[2rem] md:px-[5rem] bg-white/0 backdrop-blur-sm z-[99999] shadow-md">
+        <div class="logo">
+            <div class="neon-container">
+    <h1 class="neon-text">A&M</h1>
+</div>
+        </div>
+
+        <div class="z-[1005]">
+    <input type="checkbox" class="z-[1005]" id="checkbox">
+<label for="checkbox" class="toggle z-[1005] ">
+  <div class="bar bar--top"></div>
+  <div class="bar bar--middle"></div>
+  <div class="bar bar--bottom"></div>
+</label>
+        </div>
+      
+    </header>
+       <div id="menu" class="menu-hidden fixed top-0 w-full h-screen bg-black bg-opacity-90 flex justify-center items-center z-[1000] transition-all duration-500 ease-in-out">
+        <ul class="text-center">
+            <li class="my-5">
+                <a href="index.html" class="text-[#f9a134] text-2xl md:text-6xl font-bold hover:text-white transition-colors duration-300 block">
+                    Home
+                </a>
+            </li>
+            <li class="my-5">
+                <a href="Portfolio.html" class="text-[#f9a134] text-2xl md:text-6xl font-bold hover:text-white transition-colors duration-300 block">
+                    Portfolio
+                </a>
+            </li>
+            <li class="my-5">
+                <a href="services.html" class="text-[#f9a134] text-2xl md:text-6xl font-bold hover:text-white transition-colors duration-300 block">
+                    Services
+                </a>
+            </li>
+            <li class="my-5">
+                <a href="blog.html" class="text-[#f9a134] text-2xl md:text-6xl font-bold hover:text-white transition-colors duration-300 block">
+                    Blog
+                </a>
+            </li>
+        </ul>
+    </div>
+
+
+
+  
+
+    </div>
+
+  <!-- Hero Section -->
+  <div class="hero w-full bg-black text-white h-[50vh] md:h-[90vh] flex flex-col justify-center">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb flex items-center mb-6 px-[30px] md:px-32">
+      <div class="brdr w-[50px] hidden md:block md:w-[100px] h-[1px] bg-[#7b7a7a] mr-8"></div>
+      <span>HOMEPAGE /</span>
+      <span class="ml-2 text-[#7b7a7a]">SERVICES</span>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="container mx-auto px-[30px] md:px-32 text-white" id="home">
+  <h1 id="title" class="text-[34px] leading-[41px] md:text-[86px] md:leading-[108px] font-medium">
+    This is <span class="font-thin text-white/90">what</span><br class="hidden md:block">
+    we do <span class="font-thin text-white/90">best</span>
+  </h1>
+  <button class="bg-transparent text-[#ff9800] mt-8 leading-6 text-[16px] font-medium ">
+    Our Services
+    <i class="ri-arrow-down-line px-[10px] py-[6px] rounded-full text-[20px] bg-[#fff] go-down text-[#f9a134]"></i>
+  </button>
+</div>
+
+  </div>
+
+  <!-- Services Section -->
+  <div class="container mx-auto py-[30px] md:py-[100px] px-[30px] md:px-32 bg-black text-white" id="Services">
+    <div class="flex flex-col md:flex-row gap-10">
+      
+      <!-- Image -->
+      <div class="img basis-[45%] hidden md:block">
+        <img class="w-[50%] h-full border border-[#4f4e4e7e] up-down" src="images/serveces.png" src="images/serveces.png" alt="Branding Image" class="w-full rounded-xl object-cover">
+      </div>
+      <div class="flex flex-wrap basis-[55%]">
+      <!-- Branding -->
+      <div class="branding flex flex-col  md:pt-[65px] md:flex md:flex-row">
+            <div class="top-text hover-target basis-[50%]">
+                <h4 class="text-[28px] leading-[38px] font-medium mb-4">
+                Branding and <br class="hidden md:block">Identity Design
+                </h4>
+                <p class="text-white/60 w-[85%] pb-5 border-b border-[#4f4e4e7e]">
+                Our creative agency is a team of professionals focused on helping your brand grow.
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                UX Audits
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                Design thinking
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                Methodologies
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                Wireframing
+                </p>
+                <button class="bg-transparent text-[#ff9800] mt-8 leading-6 text-[16px]  ">
+                READ MORE
+                </button>
+            </div>
+
+
+            <div class="bottom-text mt-[100px] hover-target basis-[50%]">
+                <h4 class="text-[28px] leading-[38px] font-medium mb-4">
+                Advertising and  <br class="hidden md:block">Marketing Campaigns
+                </h4>
+                <p class="text-white/60 w-[85%] pb-5 border-b border-[#4f4e4e7e]">
+                Our creative agency is a team of professionals focused on helping your brand grow.
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                UX Audits
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                Design thinking
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                Methodologies
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                Wireframing
+                </p>
+                <button class="bg-transparent text-[#ff9800] mt-8 leading-6 text-[16px] ">
+                READ MORE
+                </button>
+            </div>
+      </div>
+
+      <!-- Design -->
+      <div class="branding  flex flex-col   md:flex md:flex-row">
+            <div class="top-text hover-target basis-[50%]">
+                <h4 class="text-[28px] leading-[38px] font-medium mb-4">
+                Website Design  <br class="hidden md:block">and Development
+                </h4>
+                <p class="text-white/60 w-[85%] pb-5 border-b border-[#4f4e4e7e]">
+                Our creative agency is a team of professionals focused on helping your brand grow.
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                UX Audits
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                Design thinking
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                Methodologies
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                Wireframing
+                </p>
+                <button class="bg-transparent text-[#ff9800] mt-8 leading-6 text-[16px] ">
+                READ MORE
+                </button>
+            </div>
+
+
+            <div class="bottom-text mt-[100px] hover-target basis-[50%]">
+                <h4 class="text-[28px] leading-[38px] font-medium mb-4">
+                Creative Consulting   <br class="hidden md:block">Concept Development
+                </h4>
+                <p class="text-white/60 w-[85%] pb-5 border-b border-[#4f4e4e7e]">
+                Our creative agency is a team of professionals focused on helping your brand grow.
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                UX Audits
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                Design thinking
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                Methodologies
+                </p>
+                <p class="text-white/60 w-[85%] py-5 border-b border-[#4f4e4e7e]">
+                Wireframing
+                </p>
+                <button class="bg-transparent text-[#ff9800] mt-8 leading-6 text-[16px]  ">
+                READ MORE
+                </button>
+            </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-[100%] bg-[#f2f2f2]">
+        <div
+          class="container flex justify-center items-center px-[10px] py-[40px] md:px-[60px] md:py-[100px] h-[100%] flex-col w-[80%] mx-auto all-page"
+        >
+          <div
+            class="flex flex-col gap-[10px] items-center justify-center md:justify-end md:items-end w-[100%] px-[10px] mb-[20px] md:px-[50px] md:mb-[50px]"
+          >
+            <h4
+              class="text-center text-[#00000080] md:text-right text-[14px] relative"
+            >
+              Looking to make your mark? We'll help you turn
+              <br />
+              <span> your project into a success story. </span>
+            </h4>
+          </div>
+
+          <div
+            class="flex flex-col gap-[10px] justify-center items-center w-[100%] px-[10px]"
+          >
+            <h2
+              class="   text-[40px] md:text-[70px] font-[200] fo text-black text-center mb-[20px]"
+            >
+              <span class="font-bold"> Let’s make an  </span>
+              impact
+              <span class="font-bold"> together. Ready </span>
+
+              when you are
+            </h2>
+            <a
+              href="#Portfolio"
+              class="flex flex-row gap-[20px] items-center justify-center w-fit   px-[20px] py-[10px]  md:px-[70px] md:py-[20px] rounded-full text-[25px] bg-[#ffa425]"
+            >
+              <span> Contact us </span>
+              <i
+                class="ri-arrow-right-line px-[10px] py-[6px] rounded-full text-[20px] bg-[#000] go-down text-[#f9a134]"
+              ></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+
+
+  <footer class="footer footer-center p-4 flex flex-col justify-center items-center bg-black  ">
+    
+
+        
+        <div class="container flex justify-between px-[80px] py-[100px] h-[100%] flex-col">
+
+            <div class="flex flex- gap-3 justify-between mb-[50px] footer-iteam ">
+                         <div class="flex flex-col ">
+            <div class="flex flex-col gap-5 basis-[50%]">
+                <h2 class="text-3xl font-bold text-white ">
+                    M&A
+                </h2>
+                <p class="text-[#ffffff66]">
+                    Subscribe our newsletter:
+                </p>
+                <form action="" class="flex justify-between gap-10 bg-[#4c4c4c] rounded-[50px] py-[17px] px-[25px] w-[100%] hover:bg-white relative">
+                    <input  type="email" placeholder="Enter your email" class="input input-bordered w-full max-w-xs bg-[#4c4c4c] w-[100%] footer-input bg-transparent  ">
+                    <button class="btn h-[40px] w-[55px] bg-[#ff9800] runded-[60px] rounded-full hover:scale-[1.2] transition duration-500 ease-in-out"><i class="ri-arrow-right-line "></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="flex flex-row gap-3 basis-[50%] footer-input ">
+            <div class="flex flex-col gap-3  main-menu  basis-[50%]">
+                <ul class="flex flex-col gap-5 ">
+                    <li ><a href="index.html" class="text-white text-[30px] font-[500] active:text-[#ff9800] hover:text-[#ff9800] transition duration-500  ease-in-out  ">Home</a></li>
+                    <li><a href="Portfolio.html" class="text-white text-[30px] font-[500] active:text-[#ff9800] hover:text-[#ff9800]  ">Portfolio</a></li>
+                    <li><a href="Services.html" class="text-white text-[30px] font-[500] active:text-[#ff9800] hover:text-[#ff9800]  ">Services</a></li>
+                    <li><a href="Contact.html" class="text-white text-[30px] font-[500] active:text-[#ff9800] hover:text-[#ff9800]  ">Contact</a></li>
+                    <li><a href="Blog.html" class="text-white text-[30px] font-[500]  active:text-[#ff9800] hover:text-[#ff9800]  ">Blog</a></li>
+                </ul>
+                
+            </div>
+            
+            <div  class="author-links flex flex-col gap-3 basis-[50%]" >
+                <ul class="flex flex-col gap-4 ">
+                    <li><a href="" class="text-[#ffffff66]  ">Privacy Policy</a></li>
+                    <li><a href="" class="text-[#ffffff66] " >Terms and conditions</a></li>
+                    <li><a href="" class="text-[#ffffff66] " >Cookie Policy</a></li>
+                    <li><a href="" class="text-[#ffffff66] " >Cookie Policy</a></li>
+                </ul>
+            </div>
+            
+            
+            
+            
+        </div>
+            </div>
+
+                <div class="Contact flex flex-row gap-3 basis-[100%]">
+        <div class="social flex flex-row gap-3  basis-[50%]">
+
+           <a href=""><i class="ri-facebook-fill text-[20px] text-[#ffff] hover:text-[#ff9800] transition duration-500 ease-in-out cursor-pointer"></i></a> 
+            <a href=""><i class="ri-instagram-fill text-[20px] text-[#ffff]  hover:text-[#ff9800] transition duration-500 ease-in-out cursor-pointer"></i></a>
+            <a href=""><i class="ri-twitter-fill text-[20px] text-[#ffff]  hover:text-[#ff9800] transition duration-500 ease-in-out cursor-pointer"></i></a>            
+            <a href=""><i class="ri-linkedin-fill text-[20px] text-[#ffff]  hover:text-[#ff9800] transition duration-500 ease-in-out cursor-pointer"></i></a>   
+        </div>
+        <div class="places flex flex-row gap-3 basis-[50%]">
+            <div class="places-1 flex flex-col gap-3 basis-[50%]">
+                <h3 class="text-white">
+                    Canada
+                </h3>
+
+                <p class="text-[#ffffff66]">71 South Los Carneros Road, California 
+              
+                    <span class="text-[#ff9800]">+51 174 705 812</span></p>
+                
+            </div>
+                <div class="places-1 flex flex-col gap-3 basis-[50%]">
+                <h3 class="text-white">
+                    Canada
+                </h3>
+
+                <p class="text-[#ffffff66]">71 South Los Carneros Road, California 
+              
+                    <span class="text-[#ff9800]">+51 174 705 812</span></p>
+                
+            </div>
+        </div>
+
+    </div>
+    
+   
+        
+    </div>
+
+    
+    
+
+</footer>
+   <!-- GSAP الأساسي -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<!-- البلجنز -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+
+<!-- كودك انت -->
+<script src="gsap-services.js"></script>
+
+
+<script>
+      // *** main.js ***
+        const checkbox = document.getElementById('checkbox');
+        const menu = document.getElementById('menu');
+        const toggleButton = document.querySelector('.toggle');
+
+        function closeMenu() {
+            checkbox.checked = false;
+            menu.classList.remove('menu-show');
+            menu.classList.add('menu-hidden');
+        }
+
+        function openMenu() {
+            checkbox.checked = true;
+            menu.classList.remove('menu-hidden');
+            menu.classList.add('menu-show');
+        }
+
+        // فتح وإغلاق المنيو عند الضغط على الزرار
+        checkbox.addEventListener('change', function() {
+            if (this.checked) {
+                openMenu();
+            } else {
+                closeMenu();
+            }
+        });
+
+        // إغلاق المنيو عند الضغط على الزرار مرة أخرى (إضافي)
+        toggleButton.addEventListener('click', function() {
+            if (checkbox.checked) {
+                // إذا كان المنيو مفتوح، اقفله
+                setTimeout(() => {
+                    closeMenu();
+                }, 100);
+            }
+        });
+
+        // إغلاق عند النقر على رابط
+        document.querySelectorAll('#menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                closeMenu();
+            });
+        });
+
+        // إغلاق عند النقر خارج المنيو
+        menu.addEventListener('click', function(e) {
+            if (e.target === menu) {
+                closeMenu();
+            }
+        });
+
+        // إغلاق المنيو بمفتاح Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && checkbox.checked) {
+                closeMenu();
+            }
+        });
+// إضافة مستمع للحدث على جميع عناصر القائمة
+const menuItems = document.querySelectorAll('.main-content li a');
+menuItems.forEach(item => {
+    item.addEventListener('click', function(e) {
+        // إغلاق القائمة عند الضغط على أي عنصر
+        closeMenu();
+        
+        // يمكنك إضافة e.preventDefault() إذا كنت لا تريد الانتقال للرابط
+        // e.preventDefault();
+    });
+});
+
+// إضافة إغلاق القائمة عند الضغط خارجها (اختياري)
+document.addEventListener('click', function(e) {
+    // التحقق من أن الضغط ليس على القائمة أو الcheckbox
+    if (!menu.contains(e.target) && !checkbox.contains(e.target) && checkbox.checked) {
+        closeMenu();
+    }
+});
+
+// إغلاق القائمة عند الضغط على مفتاح Escape (اختياري)
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && checkbox.checked) {
+        closeMenu();
+    }
+});
+
+
+
+
+
+
+
+
+const cursor = document.querySelector('.cursor-circle');
+    const targets = document.querySelectorAll('.hover-target');
+
+    // تحريك الدايرة مع الماوس
+    document.addEventListener('mousemove', e => {
+      cursor.style.top = `${e.clientY}px`;
+      cursor.style.left = `${e.clientX}px`;
+    });
+
+    // تكبير الدايرة وكتابة more عند المرور على العناصر المحددة
+    targets.forEach(target => {
+      target.addEventListener('mouseenter', () => {
+        cursor.style.width = "70px";
+        cursor.style.height = "70px";
+        cursor.textContent = "More";
+      });
+
+      target.addEventListener('mouseleave', () => {
+        cursor.style.width = "30px";
+        cursor.style.height = "30px";
+        cursor.textContent = "";
+      });
+    });
+
+</script>
+</body>
+</html>
